@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de idade</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="bg-decoration">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+        <div class="circle c3"></div>
+    </div>
+
+    <main class="card">
+        <header class="card-header">
+            <div class="icon-wrap">⧖</div>
+            <h1>Calculadora de idade</h1>
+        </header>
+
+        <div class="card-body">
+            <label for="date-input">Coloque sua data de aniversário</label>
+            <div class="date-container">
+                <input
+                    type="text"
+                    id="date-input"
+                    placeholder="DD/MM/YYYY"
+                    maxlength="10"
+                    autocomplete="off"
+                >
+                <button type="button" id="calendar-trigger" aria-label="Abrir calendário">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                    </svg>
+                </button>
+            </div>
+            <p id="error-msg" class="error-msg" aria-live="polite"></p>
+
+            <button id="calculate">Calcular minha idade</button>
+
+            <div id="result-box" class="result-box hidden" aria-live="polite">
+                <p class="result-label">Você tem</p>
+                <div class="result-values">
+                    <div class="result-unit">
+                        <span class="value" id="res-years">0</span>
+                        <span class="unit">anos</span>
+                    </div>
+                    <div class="result-unit">
+                        <span class="value" id="res-months">0</span>
+                        <span class="unit">meses</span>
+                    </div>
+                    <div class="result-unit">
+                        <span class="value" id="res-days">0</span>
+                        <span class="unit">dias</span>
+                    </div>
+                </div>
+                <p class="result-footer" id="res-next-birthday"></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon@3/build/global/luxon.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
